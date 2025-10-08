@@ -1,0 +1,5 @@
+<!-- simple silhouette placeholder; replace if you want an actual photo with transparency -->
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+  <rect width="300" height="200" fill="none"/>
+  <path d="M20 120 Q50 80 90 80 H210 Q250 80 280 120 V140 H260 Q255 140 250 150 Q230 170 200 170 H100 Q70 170 50 150 Q45 140 40 140 H20 Z" fill="#111"/>
+</svg>

@@ -1,0 +1,49 @@
+{% extends '_base.html' %}
+{% block title %}Car Sharing Schedule{% endblock %}
+{% block content %}
+<div class="car-page">
+  <img src="/static/images/tucson.svg" alt="Tucson" class="car-img"/>
+  <h1>Car Sharing Schedule</h1>
+  <div class="cal-row">
+    <div class="cal" id="oct">
+      <h3>October 2025</h3>
+      <table>
+        <thead><tr><th>Sat</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead>
+        <tbody>
+        {% for week in cal['2025-10'] %}
+          <tr>
+          {% for cell in week %}
+            {% if cell %}
+              <td class="{{ 'andrew' if cell.owner=='Andrew' else 'eduardo' }}">{{cell.day}}</td>
+            {% else %}
+              <td></td>
+            {% endif %}
+          {% endfor %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="cal" id="nov">
+      <h3>November 2025</h3>
+      <table>
+        <thead><tr><th>Sat</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead>
+        <tbody>
+        {% for week in cal['2025-11'] %}
+          <tr>
+          {% for cell in week %}
+            {% if cell %}
+              <td class="{{ 'andrew' if cell.owner=='Andrew' else 'eduardo' }}">{{cell.day}}</td>
+            {% else %}
+              <td></td>
+            {% endif %}
+          {% endfor %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p>Starter for Oct 11, 2025 weekend: <strong>{{starter}}</strong></p>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends '_base.html' %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h2>Admin panel</h2>
+<div>
+  <h3>Existing users</h3>
+  <table>
+    <tr><th>ID</th><th>User</th><th>Admin</th><th>Needs PW Change</th><th>Actions</th></tr>
+    {% for u in users %}
+    <tr>
+      <td>{{u[0]}}</td>
+      <td>{{u[1]}}</td>
+      <td>{{u[2]}}</td>
+      <td>{{u[3]}}</td>
+      <td>
+        <form method="post" style="display:inline">
+          <input type="hidden" name="user_id" value="{{u[0]}}" />
+          <button name="action" value="reset_pw">Reset PW</button>
+        </form>
+        <form method="post" style="display:inline">
+          <input type="hidden" name="user_id" value="{{u[0]}}" />
+          <button name="action" value="delete_user">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+<div>
+  <h3>Add user</h3>
+  <form method="post">
+    <label>Username: <input name="new_username" required></label>
+    <label>Password: <input name="new_password" required></label>
+    <button name="action" value="add_user">Add</button>
+  </form>
+</div>
+{% endblock %}
